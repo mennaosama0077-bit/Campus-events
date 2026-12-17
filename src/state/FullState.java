@@ -7,7 +7,7 @@ public class FullState implements EventState {
     public String handleRegistration(Event event, Participant participant){
         if(event.isWaitingListEnabled()){
             event.addToWaitingList(participant);
-            return participant.getName() + "added to the Waiting List";
+            return participant.getName() + " added to the waiting list.";
         }
         return "Event is full";
     }

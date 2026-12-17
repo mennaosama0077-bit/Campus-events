@@ -13,6 +13,9 @@ public class EventService {
     private Map<String, Event> events = new LinkedHashMap<>();
 
     public String createEvent(Event event) {
+        if (event.getEventId().trim().isEmpty()) {
+            return "Event ID cannot be empty.";
+        }
         if (event.getTitle().trim().isEmpty()) {
             return "Title cannot be empty.";
         }
@@ -30,12 +33,12 @@ public class EventService {
         return events.get(eventId);
     }
 
-    public String closedRegistration(String eventId){
+    public String closeRegistration(String eventId){
         Event event = findEvent(eventId);
         if (event == null) {
             return "Event not found.";
         }
-        event.setState(new ClosedState());
+        event.setState(new CloseState());
         return "Registration closed.";
     }
 
