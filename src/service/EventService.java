@@ -38,7 +38,7 @@ public class EventService {
         if (event == null) {
             return "Event not found.";
         }
-        event.setState(new CloseState());
+        event.setState(new CloseStated());
         return "Registration closed.";
     }
 
